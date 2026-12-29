@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #060907;
+  --bg-secondary: #0c120e;
+  --bg-elevated: #101b14;
+  --green-forest: #0c442c;
+  --green-primary: #16834b;
+  --green-secondary: #146b45;
+  --green-highlight: #51b67c;
+  --text-primary: #e5e9e4;
+  --text-secondary: #8f9d93;
+  --text-muted: #65736a;
+  --border-subtle: #26382d;
+  --status-error: #cb6363;
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #060907;
+  color: #e5e9e4;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #060907;
+  color: #e5e9e4;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-space-grotesk), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono,
+code,
+pre,
+.tabular-nums {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Institutional security-printing ruled background motif */
+.engraved-surface {
+  background-color: #0c120e;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(12, 68, 44, 0.14) 0px,
+    rgba(12, 68, 44, 0.14) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+.engraved-frame {
+  border: 1px solid #26382d;
+  box-shadow: inset 0 0 0 1px rgba(12, 68, 44, 0.28);
+}
+
+/* Hero: banknote macro with Swiss overlay */
+.hero-veil {
+  background:
+    linear-gradient(90deg, #060907 0%, rgba(6, 9, 7, 0.9) 28%, rgba(6, 9, 7, 0.4) 58%, rgba(6, 9, 7, 0.12) 100%),
+    linear-gradient(0deg, #060907 0%, rgba(6, 9, 7, 0.55) 22%, rgba(6, 9, 7, 0) 45%),
+    linear-gradient(180deg, rgba(6, 9, 7, 0.75) 0%, rgba(6, 9, 7, 0) 16%);
+}
+
+@media (max-width: 767px) {
+  .hero-veil {
+    background:
+      linear-gradient(0deg, #060907 0%, rgba(6, 9, 7, 0.82) 45%, rgba(6, 9, 7, 0.55) 100%);
+  }
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+}
+
+.vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Security-printing ornaments */
+.guilloche-band {
+  height: 96px;
+  background: #060907 url("/brand/guilloche-band.svg") repeat-x center / 1600px 96px;
+}
+
+.guilloche-rosette {
+  background: url("/brand/guilloche-rosette.svg") no-repeat center / contain;
+}
+
+.plate-corners {
+  background-image:
+    linear-gradient(#51b67c, #51b67c), linear-gradient(#51b67c, #51b67c),
+    linear-gradient(#51b67c, #51b67c), linear-gradient(#51b67c, #51b67c);
+  background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px;
+  background-position: top left, top left, bottom right, bottom right;
+  background-repeat: no-repeat;
+}
+
+/* Section surfaces: alternating banknote plates */
+.surface-emerald {
+  background-color: #0c442c;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(6, 9, 7, 0.22) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse 70% 90% at 12% 0%, rgba(22, 131, 75, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgba(6, 9, 7, 0.65) 0%, transparent 70%),
+    linear-gradient(180deg, #0c442c 0%, #0a3322 100%);
+}
+
+.surface-emerald-deep {
+  background-color: #08241a;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(6, 9, 7, 0.28) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse 55% 75% at 85% 40%, rgba(20, 107, 69, 0.5) 0%, transparent 65%),
+    linear-gradient(180deg, #060907 0%, #0a2f20 55%, #060907 100%);
+}
+
+.surface-carbon-hatch {
+  background-color: #0a100c;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(20, 107, 69, 0.07) 0 1px, transparent 1px 7px),
+    radial-gradient(ellipse 50% 60% at 0% 0%, rgba(12, 68, 44, 0.45) 0%, transparent 70%);
+}
+
+.surface-obsidian-glow {
+  background-color: #060907;
+  background-image: radial-gradient(ellipse 45% 55% at 100% 0%, rgba(12, 68, 44, 0.55) 0%, transparent 70%);
+}
+
+/* Code-generated ornaments, always decorative and masked into the surface */
+.ornament {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.ornament-field {
+  background: url("/brand/guilloche-field.svg") center / cover no-repeat;
+  mask-image: radial-gradient(ellipse 60% 70% at 70% 45%, #000 20%, transparent 75%);
+}
+
+.ornament-lathe {
+  background: url("/brand/lathe-plate.svg") center / contain no-repeat;
+}
+
+.ornament-circuit {
+  background: url("/brand/circuit-tile.svg") 0 0 / 360px 360px repeat;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
+}
+
+.ornament-die {
+  background: url("/brand/die-engraving.svg") center / contain no-repeat;
+}
+
+.ornament-seal {
+  background: url("/brand/seal-ring.svg") center / contain no-repeat;
+}
+
+.ornament-engraving {
+  background: url("/brand/hero-engraving.png") center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%);
+}
+
+/* Security microprint rule between plates */
+.microprint-rule {
+  height: 14px;
+  background: #060907 url("/brand/microprint.svg") 0 0 / 1200px 14px repeat-x;
+  border-top: 1px solid #26382d;
+  border-bottom: 1px solid #26382d;
+  opacity: 0.9;
+}
+
+.microprint-rule-emerald {
+  height: 14px;
+  background: #0c442c url("/brand/microprint.svg") 0 0 / 1200px 14px repeat-x;
+  border-top: 1px solid #146b45;
+  border-bottom: 1px solid #146b45;
+}
+
+/* Intaglio-hatched numerals and wordmarks clipped to the real display font */
+.engraved-numeral {
+  color: transparent;
+  background-image: repeating-linear-gradient(0deg, #16834b 0 1.5px, transparent 1.5px 4px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px #146b45;
+}
+
+.engraved-numeral-bone {
+  color: transparent;
+  background-image: repeating-linear-gradient(0deg, rgba(229, 233, 228, 0.9) 0 1.5px, transparent 1.5px 4px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(229, 233, 228, 0.55);
+}
+
+.engraved-wordmark {
+  color: transparent;
+  background-image: repeating-linear-gradient(0deg, rgba(20, 107, 69, 0.55) 0 1px, transparent 1px 5px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(20, 107, 69, 0.5);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  user-select: none;
+}
+
+/* Engraved plate cards */
+.plate-card {
+  background-color: #0c120e;
+  background-image:
+    linear-gradient(135deg, rgba(20, 107, 69, 0.14) 0%, transparent 38%),
+    repeating-linear-gradient(0deg, rgba(12, 68, 44, 0.13) 0 1px, transparent 1px 5px);
+}
+
+.plate-card-obsidian {
+  background-color: #060907;
+  background-image: linear-gradient(135deg, rgba(20, 107, 69, 0.16) 0%, transparent 42%);
+}
+
+/* Full-bleed engraved masthead for inner pages */
+.page-masthead {
+  position: relative;
+  isolation: isolate;
+}
+
+.page-masthead::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -3rem;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    url("/brand/lathe-plate.svg") right -160px center / 640px 640px no-repeat,
+    url("/brand/guilloche-field.svg") center / cover no-repeat,
+    radial-gradient(ellipse 55% 95% at 88% 30%, rgba(20, 107, 69, 0.5) 0%, transparent 70%),
+    linear-gradient(180deg, #060907 0%, #08241a 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, #000 55%);
+}
+
+.page-masthead::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 14px;
+  transform: translateX(-50%);
+  background: url("/brand/microprint.svg") 0 0 / 1200px 14px repeat-x;
+  opacity: 0.8;
+}
+
+/* High-visibility accessible keyboard focus */
+:focus-visible {
+  outline: 2px solid #51b67c;
+  outline-offset: 2px;
+}
+
+/* Custom restrained scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060907;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26382d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #146b45;
+}

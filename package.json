@@ -1,0 +1,53 @@
+{
+  "name": "veyoph",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Veyoph: Private 16-Cloud GPU Infrastructure and Non-Custodial Settlement on Solana Mainnet.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Veyoph/veyoph.git"
+  },
+  "homepage": "https://veyoph.fun",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "lint": "eslint src tests",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "mcp:agent": "node --experimental-strip-types scripts/mcp-readonly-server.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.1",
+    "@noble/hashes": "1.8.0",
+    "@supabase/supabase-js": "^2.49.4",
+    "@tanstack/react-query": "^5.85.5",
+    "lucide-react": "^0.511.0",
+    "next": "^15.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^3.11.2",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@opennextjs/cloudflare": "^1.20.18",
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/postcss": "^4.1.11",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "eslint": "^9.26.0",
+    "eslint-config-next": "^15.5.4",
+    "jsdom": "^26.1.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.169.1"
+  }
+}

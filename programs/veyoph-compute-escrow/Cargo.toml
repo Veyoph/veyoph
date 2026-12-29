@@ -1,0 +1,23 @@
+[package]
+name = "veyoph-compute-escrow"
+version = "1.0.0"
+description = "Veyoph non-custodial GPU lease escrow and pro-rata milestone settlement program on Solana Mainnet."
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Veyoph/veyoph"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "veyoph_compute_escrow"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
+anchor-spl = "0.31.1"
